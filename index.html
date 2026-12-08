@@ -1,0 +1,1719 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Auto Tín Phát – Thiết Bị Định Vị GPS & Camera Giám Sát Hành Trình</title>
+  <meta name="description" content="Auto Tín Phát chuyên cung cấp thiết bị định vị GPS 4G, camera giám sát hợp chuẩn Nghị định 10, camera hành trình Vietmap, Navicom, 70mai." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" />
+  <style>
+    :root {
+      --primary: #0b4da2;
+      --primary-dark: #07336e;
+      --accent: #e63946;
+      --accent-hover: #c92a36;
+      --bg-light: #f4f7fb;
+      --surface: #ffffff;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 12px;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 10px 25px rgba(15, 23, 42, 0.08);
+      --container: 1200px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      color: var(--text-main);
+      background-color: var(--bg-light);
+      line-height: 1.6;
+    }
+
+    body.modal-open {
+      overflow: hidden;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+      transition: 0.2s ease;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* Top Bar */
+    .topbar {
+      background: var(--primary-dark);
+      color: #e2e8f0;
+      font-size: 0.85rem;
+      padding: 8px 0;
+    }
+
+    .topbar-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .topbar-info span {
+      margin-right: 18px;
+    }
+
+    .topbar-hotline {
+      font-weight: 700;
+      color: #fbbf24;
+    }
+
+    /* Main Header & Navigation */
+    .header {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .header-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 74px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+    }
+
+    .brand-text strong {
+      display: block;
+      font-size: 1.08rem;
+      color: var(--primary);
+      letter-spacing: -0.2px;
+    }
+
+    .brand-text small {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .nav-menu {
+      display: flex;
+      list-style: none;
+      gap: 4px;
+      align-items: center;
+    }
+
+    .nav-menu a {
+      padding: 9px 12px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--text-main);
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+
+    .nav-menu a:hover,
+    .nav-menu a.active {
+      background: #eff6ff;
+      color: var(--primary);
+    }
+
+    .nav-cta {
+      background: var(--accent) !important;
+      color: #fff !important;
+      margin-left: 6px;
+    }
+
+    .nav-cta:hover {
+      background: var(--accent-hover) !important;
+    }
+
+    .mobile-toggle {
+      display: none;
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 1.25rem;
+      cursor: pointer;
+      color: var(--primary);
+    }
+
+    /* Hero Banner */
+    .hero {
+      background: linear-gradient(120deg, #062857 0%, #0b4da2 60%, #1d6fd6 100%);
+      color: #fff;
+      padding: 64px 0;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+      color: #fde68a;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.85rem, 3.2vw, 2.7rem);
+      line-height: 1.22;
+      margin-bottom: 16px;
+    }
+
+    .hero p {
+      font-size: 1.04rem;
+      color: #dbeafe;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.94rem;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-blue {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-blue:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .hero-card {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 16px;
+      padding: 16px;
+      backdrop-filter: blur(8px);
+    }
+
+    .hero-card img {
+      width: 100%;
+      height: 290px;
+      object-fit: cover;
+      border-radius: 12px;
+      background: #0f172a;
+    }
+
+    /* Sections */
+    .section {
+      padding: 58px 0;
+    }
+
+    .section-white {
+      background: var(--surface);
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 30px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .section-title {
+      font-size: 1.58rem;
+      color: var(--primary-dark);
+      position: relative;
+      padding-left: 14px;
+    }
+
+    .section-title::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 4px;
+      bottom: 4px;
+      width: 4px;
+      border-radius: 4px;
+      background: var(--accent);
+    }
+
+    .section-subtitle {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-top: 4px;
+    }
+
+    /* USP Strip */
+    .usp-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      margin-top: -32px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .usp-item {
+      background: var(--surface);
+      padding: 20px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--border);
+    }
+
+    .usp-item h3 {
+      font-size: 1rem;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .usp-item p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* Filter Tabs */
+    .filter-bar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .filter-btn {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      color: var(--text-main);
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* Product Cards */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 22px;
+    }
+
+    .product-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .product-thumb {
+      position: relative;
+      height: 205px;
+      background: #f8fafc;
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .product-thumb img {
+      max-height: 100%;
+      max-width: 100%;
+      object-fit: contain;
+    }
+
+    .badge-discount {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+
+    .badge-tag {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: #dbeafe;
+      color: var(--primary);
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    .product-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .product-cat {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .product-title {
+      font-size: 0.97rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 10px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .product-price {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .price-now {
+      font-size: 1.06rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .price-old {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      text-decoration: line-through;
+    }
+
+    .product-btn {
+      margin-top: 12px;
+      width: 100%;
+      padding: 9px;
+      border-radius: 8px;
+      background: #eff6ff;
+      color: var(--primary);
+      font-weight: 600;
+      font-size: 0.88rem;
+      text-align: center;
+      border: none;
+      cursor: pointer;
+    }
+
+    .product-card:hover .product-btn {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    /* Info & Service Cards */
+    .card-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .info-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .news-card {
+      cursor: pointer;
+    }
+
+    .news-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .info-card img {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      background: #e2e8f0;
+    }
+
+    .info-card-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .info-card-body h3 {
+      font-size: 1.06rem;
+      margin-bottom: 8px;
+      color: var(--primary-dark);
+    }
+
+    .info-card-body p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .read-more-link {
+      margin-top: auto;
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* Two-Column Content & Forms */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    .box-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.94rem;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    /* Footer */
+    .footer {
+      background: #0f172a;
+      color: #cbd5e1;
+      padding: 50px 0 24px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1.1fr;
+      gap: 30px;
+      padding-bottom: 34px;
+      border-bottom: 1px solid #1e293b;
+    }
+
+    .footer h4 {
+      color: #fff;
+      font-size: 1rem;
+      margin-bottom: 14px;
+    }
+
+    .footer p,
+    .footer li {
+      font-size: 0.9rem;
+      margin-bottom: 10px;
+    }
+
+    .footer ul {
+      list-style: none;
+    }
+
+    .footer a:hover {
+      color: #60a5fa;
+    }
+
+    .footer-bottom {
+      padding-top: 20px;
+      text-align: center;
+      font-size: 0.85rem;
+      color: #94a3b8;
+    }
+
+    /* Floating Quick Contact */
+    .floating-contact {
+      position: fixed;
+      right: 18px;
+      bottom: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      z-index: 999;
+    }
+
+    .float-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 16px;
+      border-radius: 999px;
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.88rem;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+    }
+
+    .float-call {
+      background: var(--accent);
+    }
+
+    .float-zalo {
+      background: #0068ff;
+    }
+
+    /* Popup Modal Styles */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.68);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 2000;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .modal-dialog {
+      background: var(--surface);
+      width: 100%;
+      max-width: 780px;
+      max-height: 90vh;
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.3);
+      position: relative;
+      animation: slideUp 0.22s ease;
+    }
+
+    .modal-header {
+      padding: 16px 22px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #f8fafc;
+    }
+
+    .modal-badge {
+      background: #dbeafe;
+      color: var(--primary);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+      text-transform: uppercase;
+    }
+
+    .modal-close {
+      background: #e2e8f0;
+      border: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-close:hover {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .modal-body {
+      padding: 24px;
+      overflow-y: auto;
+    }
+
+    .modal-product-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .modal-product-img {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-product-img img {
+      max-height: 260px;
+      object-fit: contain;
+    }
+
+    .modal-title {
+      font-size: 1.35rem;
+      color: var(--primary-dark);
+      line-height: 1.35;
+      margin-bottom: 10px;
+    }
+
+    .modal-price-box {
+      background: #fff1f2;
+      border: 1px solid #fecdd3;
+      padding: 10px 14px;
+      border-radius: 10px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .modal-specs {
+      list-style: none;
+      margin-bottom: 20px;
+      font-size: 0.93rem;
+    }
+
+    .modal-specs li {
+      padding: 7px 0;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .modal-news-cover {
+      width: 100%;
+      max-height: 300px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-bottom: 18px;
+    }
+
+    .modal-news-meta {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .modal-news-content p {
+      margin-bottom: 14px;
+      font-size: 0.97rem;
+      color: var(--text-main);
+    }
+
+    .modal-news-content ul {
+      margin: 0 0 16px 20px;
+    }
+
+    .modal-news-content li {
+      margin-bottom: 6px;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(16px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 992px) {
+      .hero-grid,
+      .two-col,
+      .modal-product-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .usp-grid,
+      .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .card-grid-3,
+      .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .mobile-toggle {
+        display: block;
+      }
+
+      .nav-menu {
+        display: none;
+        position: absolute;
+        top: 74px;
+        left: 0;
+        right: 0;
+        background: var(--surface);
+        flex-direction: column;
+        align-items: stretch;
+        padding: 16px;
+        border-bottom: 1px solid var(--border);
+        box-shadow: var(--shadow-md);
+      }
+
+      .nav-menu.open {
+        display: flex;
+      }
+
+      .nav-cta {
+        margin-left: 0;
+        text-align: center;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .usp-grid,
+      .product-grid,
+      .card-grid-3,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .usp-grid {
+        margin-top: 20px;
+      }
+
+      .topbar-info span {
+        display: block;
+        margin-bottom: 2px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Top Bar -->
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <div class="topbar-info">
+        <span>📍 Chung cuw Ricca, TP. HCM</span>
+        <span>✉️ cskh@autotphat.vn</span>
+      </div>
+      <div class="topbar-hotline">
+        📞 Hotline / Zalo 24/7: <a href="tel:0931000000">0931000000</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container header-inner">
+      <a href="#trang-chu" class="brand" aria-label="Auto Tín Phát">
+        <svg class="brand-logo" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="48" height="48" rx="12" fill="#0B4DA2" />
+          <path d="M12 17H36L33 26H15L12 17Z" fill="#FFFFFF" />
+          <circle cx="18" cy="32" r="4" fill="#FBBF24" />
+          <circle cx="30" cy="32" r="4" fill="#FBBF24" />
+          <circle cx="24" cy="11" r="3.5" fill="#E63946" />
+        </svg>
+        <div class="brand-text">
+          <strong>AUTO TÍN PHÁT</strong>
+          <small>Định vị GPS & Camera 4G</small>
+        </div>
+      </a>
+
+      <button class="mobile-toggle" aria-label="Mở menu">☰</button>
+
+      <ul class="nav-menu">
+        <li><a href="#trang-chu" class="active">Trang chủ</a></li>
+        <li><a href="#gioi-thieu">Giới thiệu</a></li>
+        <li><a href="#san-pham">Sản phẩm</a></li>
+        <li><a href="#dich-vu">Dịch vụ</a></li>
+        <li><a href="#tin-tuc">Tin tức</a></li>
+        <li><a href="#ho-tro-247">Hỗ trợ 24/7</a></li>
+        <li><a href="#lien-he" class="nav-cta">Liên hệ</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- 1. Trang chủ / Hero -->
+  <section id="trang-chu" class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="hero-badge">Hợp chuẩn Bộ GTVT • Nghị định 10/2020/NĐ-CP</span>
+        <h1>Giải Pháp Định Vị GPS & Camera Giám Sát Hành Trình Toàn Diện</h1>
+        <p>
+          Auto Tín Phát cung cấp thiết bị định vị GPS 4G chính xác theo thời gian thực, camera nghị định cho xe tải, xe khách, container và camera hành trình thông minh với dịch vụ hỗ trợ nhanh chóng.
+        </p>
+        <div class="hero-actions">
+          <a href="#san-pham" class="btn btn-primary">Xem danh mục sản phẩm</a>
+          <a href="tel:0931000000" class="btn btn-outline">Gọi / Zalo: 0931000000</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <img src="https://gpsvinhphat.com/uploads/source/slider/banner-gps-vinh-phat.jpg" alt="Hệ thống định vị GPS và Camera hành trình Auto Tín Phát" />
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 Điểm mạnh cốt lõi -->
+  <div class="container">
+    <div class="usp-grid">
+      <div class="usp-item">
+        <h3>📡 Tín hiệu 4G Siêu Ổn Định</h3>
+        <p>Cập nhật vị trí, vận tốc và lộ trình xe từng giây trên điện thoại & máy tính.</p>
+      </div>
+      <div class="usp-item">
+        <h3>📋 Chuẩn Nghị Định 10</h3>
+        <p>Truyền dữ liệu hình ảnh & hành trình chuẩn xác về Tổng cục Đường bộ Việt Nam.</p>
+      </div>
+      <div class="usp-item">
+        <h3>🛠️ Lắp Đặt Tận Nơi Nhanh</h3>
+        <p>Đội ngũ kỹ thuật hỗ trợ lắp đặt tận xe tại TP.HCM, Bình Dương và khu vực lân cận.</p>
+      </div>
+      <div class="usp-item">
+        <h3>🛡️ Bảo Hành Chính Hãng 24/7</h3>
+        <p>Đổi mới nhanh khi có lỗi phần cứng, trực tổng đài 0931000000 hỗ trợ mọi lúc.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Giới thiệu -->
+  <section id="gioi-thieu" class="section section-white">
+    <div class="container two-col">
+      <div>
+        <h2 class="section-title" style="margin-bottom: 16px;">Giới Thiệu Auto Tín Phát</h2>
+        <p style="margin-bottom: 12px;">
+          <strong>Auto Tín Phát</strong> chuyên phân phối, lắp đặt và vận hành hệ thống định vị GPS chính xác, ổn định và linh hoạt cho quản lý đội xe doanh nghiệp, xe kinh doanh vận tải và bảo vệ xe cá nhân.
+        </p>
+        <p style="margin-bottom: 14px;">
+          Chúng tôi cung cấp các dòng thiết bị đạt chuẩn quy định vận tải hiện hành (QCVN 31:2014/BGTVT & Nghị định 10/2020/NĐ-CP) cùng camera hành trình từ <strong>Navicom, Vietmap, 70mai</strong>.
+        </p>
+        <ul style="margin: 14px 0 22px 20px;">
+          <li style="margin-bottom: 6px;">✅ Phần mềm giám sát trực tuyến tốc độ cao, xem lại lộ trình rõ ràng.</li>
+          <li style="margin-bottom: 6px;">✅ Hỗ trợ kiểm tra tín hiệu truyền dữ liệu phục vụ đăng kiểm & cấp phù hiệu.</li>
+          <li style="margin-bottom: 6px;">✅ Thiết bị chính hãng, lắp đặt gọn gàng, bảo hành minh bạch.</li>
+        </ul>
+        <a href="#lien-he" class="btn btn-primary">Nhận tư vấn giải pháp</a>
+      </div>
+      <div class="box-panel">
+        <img src="https://gpsvinhphat.com/uploads/source/gioi-thieu/gioi-thieu-gps-vinh-phat.jpg" alt="Giới thiệu Auto Tín Phát" style="border-radius: 10px; margin-bottom: 16px;" />
+        <h3 style="color: var(--primary-dark); margin-bottom: 6px;">Đồng Hành Vận Hành Bền Bỉ</h3>
+        <p style="color: var(--text-muted); font-size: 0.93rem;">
+          Auto Tín Phát chú trọng khâu lắp đặt chuẩn kỹ thuật và hỗ trợ kỹ thuật liên tục để hệ thống giám sát phương tiện của khách hàng vận hành ổn định quanh năm.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Sản phẩm (Click mở Popup chi tiết) -->
+  <section id="san-pham" class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Danh Mục Sản Phẩm</h2>
+          <p class="section-subtitle">Bấm vào từng sản phẩm để xem thông số chi tiết và đặt lịch lắp đặt</p>
+        </div>
+        <a href="#lien-he" class="btn btn-primary">Báo giá số lượng →</a>
+      </div>
+
+      <div class="filter-bar">
+        <button class="filter-btn active" data-filter="all">Tất cả sản phẩm</button>
+        <button class="filter-btn" data-filter="camera-nghi-dinh">Camera Nghị Định 10</button>
+        <button class="filter-btn" data-filter="camera-hanh-trinh">Camera Hành Trình</button>
+        <button class="filter-btn" data-filter="dinh-vi-gps">Định Vị GPS 4G</button>
+      </div>
+
+      <div class="product-grid">
+        <article class="product-card" data-category="camera-nghi-dinh" data-product-id="navicom-x5">
+          <div class="product-thumb">
+            <span class="badge-tag">Hợp chuẩn NĐ10</span>
+            <img src="https://gpsvinhphat.com/uploads/source/san-pham/camera-nghi-dinh-navicom-x5.jpg" alt="Camera Hợp chuẩn Nghị định Navicom X5" />
+          </div>
+          <div class="product-body">
+            <span class="product-cat">Camera Nghị Định</span>
+            <h3 class="product-title">Camera Hợp chuẩn Nghị định Navicom X5 Kết Nối 4G Giám Sát Xe</h3>
+            <div class="product-price"><span class="price-now">4.890.000đ</span></div>
+            <button type="button" class="product-btn">Xem chi tiết & Đặt lắp</button>
+          </div>
+        </article>
+
+        <article class="product-card" data-category="camera-hanh-trinh" data-product-id="navicom-gt7">
+          <div class="product-thumb">
+            <span class="badge-discount">-7%</span>
+            <img src="https://gpsvinhphat.com/uploads/source/san-pham/camera-hanh-trinh-xe-tai-navicom-gt7.jpg" alt="Camera hành trình xe tải Navicom GT7" />
+          </div>
+          <div class="product-body">
+            <span class="product-cat">Camera Hành Trình</span>
+            <h3 class="product-title">Camera hành trình xe tải Navicom GT7 2 mắt trước sau kèm camera lùi</h3>
+            <div class="product-price">
+              <span class="price-now">2.790.000đ</span>
+              <span class="price-old">2.990.000đ</span>
+            </div>
+            <button type="button" class="product-btn">Xem chi tiết & Đặt lắp</button>
+          </div>
+        </article>
+
+        <article class="product-card" data-category="camera-nghi-dinh" data-product-id="gt-mdvr02">
+          <div class="product-thumb">
+            <span class="badge-tag">4G GPS</span>
+            <img src="https://gpsvinhphat.com/uploads/source/san-pham/thiet-bi-giam-sat-hanh-trinh-gt-mdvr02.jpg" alt="Thiết bị giám sát hành trình GT-MDVR02" />
+          </div>
+          <div class="product-body">
+            <span class="product-cat">Camera Nghị Định</span>
+            <h3 class="product-title">Thiết bị giám sát hành trình và ghi nhận hình ảnh người lái xe GT-MDVR02</h3>
+            <div class="product-price"><span class="price-now">Liên hệ báo giá</span></div>
+            <button type="button" class="product-btn">Xem chi tiết & Báo giá</button>
+          </div>
+        </article>
+
+        <article class="product-card" data-category="camera-nghi-dinh" data-product-id="navicom-htb04">
+          <div class="product-thumb">
+            <span class="badge-tag">Xe khách / Container</span>
+            <img src="https://gpsvinhphat.com/uploads/source/san-pham/navicom-htb04-nd10.jpg" alt="Hệ thống 4 Camera Navicom HTB04-ND10" />
+          </div>
+          <div class="product-body">
+            <span class="product-cat">Camera Nghị Định</span>
+            <h3 class="product-title">Hệ thống 4 camera giám sát hợp chuẩn Nghị định 10 Navicom HTB04-ND10</h3>
+            <div class="product-price"><span class="price-now">Liên hệ báo giá</span></div>
+            <button type="button" class="product-btn">Xem chi tiết & Báo giá</button>
+          </div>
+        </article>
+
+        <article class="product-card" data-category="camera-hanh-trinh" data-product-id="vietmap-2k">
+          <div class="product-thumb">
+            <span class="badge-tag">Vietmap</span>
+            <img src="https://gpsvinhphat.com/uploads/source/san-pham/camera-hanh-trinh-vietmap.jpg" alt="Camera hành trình Vietmap" />
+          </div>
+          <div class="product-body">
+            <span class="product-cat">Camera Hành Trình</span>
+            <h3 class="product-title">Camera hành trình Vietmap ghi hình sắc nét, cảnh báo biển báo giao thông</h3>
+            <div class="product-price"><span class="price-now">Liên hệ báo giá</span></div>
+            <button type="button" class="product-btn">Xem chi tiết & Báo giá</button>
+          </div>
+        </article>
+
+        <article class="product-card" data-category="camera-hanh-trinh" data-product-id="70mai-pro">
+          <div class="product-thumb">
+            <span class="badge-tag">70mai</span>
+            <img src="https://gpsvinhphat.com/uploads/source/san-pham/camera-hanh-trinh-70mai.jpg" alt="Camera hành trình 70mai" />
+          </div>
+          <div class="product-body">
+            <span class="product-cat">Camera Hành Trình</span>
+            <h3 class="product-title">Camera hành trình 70mai chính hãng ghi hình rõ nét cả ngày lẫn đêm</h3>
+            <div class="product-price"><span class="price-now">Liên hệ báo giá</span></div>
+            <button type="button" class="product-btn">Xem chi tiết & Báo giá</button>
+          </div>
+        </article>
+
+        <article class="product-card" data-category="dinh-vi-gps" data-product-id="gps-4g-mini">
+          <div class="product-thumb">
+            <span class="badge-tag">Chip 4G</span>
+            <img src="https://gpsvinhphat.com/uploads/source/san-pham/dinh-vi-gps-4g-xe-may-oto.jpg" alt="Thiết bị định vị GPS 4G" />
+          </div>
+          <div class="product-body">
+            <span class="product-cat">Thiết Bị Định Vị GPS</span>
+            <h3 class="product-title">Thiết bị định vị GPS 4G siêu nhỏ gọn cho xe máy, ô tô cá nhân</h3>
+            <div class="product-price"><span class="price-now">1.290.000đ</span></div>
+            <button type="button" class="product-btn">Xem chi tiết & Đặt lắp</button>
+          </div>
+        </article>
+
+        <article class="product-card" data-category="camera-nghi-dinh" data-product-id="navicom-j800s">
+          <div class="product-thumb">
+            <span class="badge-tag">Cứu hộ / Container</span>
+            <img src="https://gpsvinhphat.com/uploads/source/san-pham/navicom-j800s.jpg" alt="Camera nghị định Navicom J800S" />
+          </div>
+          <div class="product-body">
+            <span class="product-cat">Camera Nghị Định</span>
+            <h3 class="product-title">Camera nghị định Navicom J800S cho xe cứu thương, cứu hộ, container</h3>
+            <div class="product-price"><span class="price-now">Liên hệ báo giá</span></div>
+            <button type="button" class="product-btn">Xem chi tiết & Báo giá</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Dịch vụ -->
+  <section id="dich-vu" class="section section-white">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Dịch Vụ Kỹ Thuật & Vận Tải</h2>
+          <p class="section-subtitle">Lắp đặt tận nơi, gia hạn phần mềm và hỗ trợ thủ tục vận tải</p>
+        </div>
+      </div>
+
+      <div class="card-grid-3">
+        <div class="info-card">
+          <img src="https://gpsvinhphat.com/uploads/source/dich-vu/lap-dat-dinh-vi-tan-noi.jpg" alt="Lắp đặt định vị tận nơi" />
+          <div class="info-card-body">
+            <h3>Lắp Đặt Định Vị & Camera Tận Nơi</h3>
+            <p>Kỹ thuật viên hỗ trợ lắp đặt tận bãi xe hoặc tại nhà, đi dây gọn gàng, an toàn cho hệ thống điện xe.</p>
+            <a href="#lien-he" class="read-more-link">Đặt lịch lắp đặt →</a>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <img src="https://gpsvinhphat.com/uploads/source/dich-vu/gia-han-phan-mem-gps.jpg" alt="Gia hạn phần mềm định vị GPS" />
+          <div class="info-card-body">
+            <h3>Gia Hạn Thuê Bao & Sim Data 4G GPS</h3>
+            <p>Duy trì kết nối liên tục cho thiết bị định vị và camera nghị định, đảm bảo dữ liệu truyền ổn định.</p>
+            <a href="#lien-he" class="read-more-link">Gia hạn ngay →</a>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <img src="https://gpsvinhphat.com/uploads/source/dich-vu/sua-chua-bao-tri-gps.jpg" alt="Bảo trì thiết bị giám sát hành trình" />
+          <div class="info-card-body">
+            <h3>Nâng Cấp Thiết Bị 4G & Hỗ Trợ Đăng Kiểm</h3>
+            <p>Kiểm tra tín hiệu truyền dữ liệu trước khi đăng kiểm và hỗ trợ tư vấn thủ tục phù hiệu vận tải.</p>
+            <a href="#lien-he" class="read-more-link">Tư vấn chi tiết →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Tin tức (Click mở Popup bài viết) -->
+  <section id="tin-tuc" class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Tin Tức & Giải Pháp Công Nghệ</h2>
+          <p class="section-subtitle">Bấm vào từng bài viết để đọc nội dung chi tiết</p>
+        </div>
+      </div>
+
+      <div class="card-grid-3">
+        <article class="info-card news-card" data-news-id="news-1">
+          <img src="https://gpsvinhphat.com/uploads/source/tin-tuc/thiet-bi-dinh-vi-gps.jpg" alt="Thiết bị định vị GPS hiện đại" />
+          <div class="info-card-body">
+            <h3>Thiết bị định vị GPS – Giải pháp quản lý phương tiện hiện đại</h3>
+            <p>Giúp theo dõi lộ trình, điểm dừng đỗ, tối ưu vận hành và giảm chi phí quản lý cho đội xe.</p>
+            <span class="read-more-link">Đọc bài viết →</span>
+          </div>
+        </article>
+
+        <article class="info-card news-card" data-news-id="news-2">
+          <img src="https://gpsvinhphat.com/uploads/source/tin-tuc/camera-nghi-dinh-j800s.jpg" alt="Camera nghị định Navicom J800S" />
+          <div class="info-card-body">
+            <h3>Camera nghị định Navicom J800S cho xe cứu thương, cứu hộ, container</h3>
+            <p>Ghi nhận hình ảnh khoang lái rõ nét cả ngày và đêm, đáp ứng yêu cầu giám sát hành trình.</p>
+            <span class="read-more-link">Đọc bài viết →</span>
+          </div>
+        </article>
+
+        <article class="info-card news-card" data-news-id="news-3">
+          <img src="https://gpsvinhphat.com/uploads/source/tin-tuc/dinh-vi-xe-may-4g.jpg" alt="Thiết bị định vị xe máy 4G" />
+          <div class="info-card-body">
+            <h3>Thiết bị định vị xe máy 4G – Theo dõi vị trí và bảo vệ phương tiện</h3>
+            <p>Thiết kế nhỏ gọn, dễ giấu kín, giúp chủ xe kiểm soát vị trí phương tiện mọi lúc qua điện thoại.</p>
+            <span class="read-more-link">Đọc bài viết →</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Hỗ trợ 24/7 -->
+  <section id="ho-tro-247" class="section section-white">
+    <div class="container two-col">
+      <div>
+        <h2 class="section-title" style="margin-bottom: 16px;">Hỗ Trợ Kỹ Thuật 24/7</h2>
+        <p style="margin-bottom: 16px;">
+          Đội ngũ kỹ thuật của <strong>Auto Tín Phát</strong> trực hỗ trợ qua điện thoại và Zalo <strong>0931000000</strong> để xử lý sự cố tín hiệu, tài khoản đăng nhập và kiểm tra thiết bị nhanh chóng.
+        </p>
+        <div class="box-panel" style="margin-bottom: 14px;">
+          <h3 style="color: var(--primary); margin-bottom: 4px;">Cấp lại tài khoản & kiểm tra tín hiệu</h3>
+          <p style="font-size: 0.9rem; color: var(--text-muted);">Cung cấp biển số xe qua Zalo/Hotline <strong>0931000000</strong> để được hỗ trợ kiểm tra trạng thái truyền dữ liệu.</p>
+        </div>
+        <div class="box-panel">
+          <h3 style="color: var(--primary); margin-bottom: 4px;">Bảo hành & đổi mới thiết bị</h3>
+          <p style="font-size: 0.9rem; color: var(--text-muted);">Hỗ trợ xử lý nhanh khi thiết bị gặp sự cố kỹ thuật trong thời gian bảo hành.</p>
+        </div>
+      </div>
+
+      <div class="box-panel">
+        <h3 style="color: var(--primary-dark); margin-bottom: 14px;">Gửi Yêu Cầu Hỗ Trợ Nhanh</h3>
+        <form data-demo-form>
+          <div class="form-group">
+            <label>Họ tên / Tên nhà xe *</label>
+            <input type="text" class="form-control" required placeholder="Nhập họ tên của bạn" />
+          </div>
+          <div class="form-group">
+            <label>Số điện thoại / Zalo *</label>
+            <input type="tel" class="form-control" required placeholder="Nhập số điện thoại liên hệ" />
+          </div>
+          <div class="form-group">
+            <label>Biển số xe</label>
+            <input type="text" class="form-control" placeholder="Ví dụ: 51C-123.45" />
+          </div>
+          <div class="form-group">
+            <label>Nội dung cần hỗ trợ *</label>
+            <textarea class="form-control" rows="3" required placeholder="Mô tả vấn đề kỹ thuật hoặc yêu cầu gia hạn..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%;">Gửi yêu cầu hỗ trợ</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Liên hệ -->
+  <section id="lien-he" class="section">
+    <div class="container two-col">
+      <div class="box-panel">
+        <h2 class="section-title" style="margin-bottom: 16px;">Liên Hệ Auto Tín Phát</h2>
+        <p style="margin-bottom: 10px;"><strong>AUTO TÍN PHÁT – ĐỊNH VỊ GPS & CAMERA HÀNH TRÌNH</strong></p>
+        <p style="margin-bottom: 10px;">📍 <strong>Địa chỉ:</strong> Chung cư Ricca, Phương Long Trường, TP. HCM</p>
+        <p style="margin-bottom: 10px;">📞 <strong>Hotline / Zalo:</strong> <a href="tel:0931000000" style="color: var(--accent); font-weight: 700;">0931000000</a></p>
+        <p style="margin-bottom: 18px;">⏰ <strong>Làm việc:</strong> Thứ 2 – Chủ Nhật (Hỗ trợ kỹ thuật 24/7)</p>
+
+        <div style="border-radius: 10px; overflow: hidden; border: 1px solid var(--border);">
+          <iframe
+            title="Bản đồ Auto Tín Phát"
+            src="https://www.google.com/maps?q=L%C3%A1i+Thi%C3%AAu,+Thu%E1%BA%ADn+An,+B%C3%ACnh+D%C6%B0%C6%A1ng&output=embed"
+            width="100%"
+            height="230"
+            style="border:0;"
+            loading="lazy">
+          </iframe>
+        </div>
+      </div>
+
+      <div class="box-panel">
+        <h2 class="section-title" style="margin-bottom: 16px;">Gửi Tin Nhắn Tư Vấn</h2>
+        <form data-demo-form>
+          <div class="form-group">
+            <label>Họ và tên *</label>
+            <input type="text" class="form-control" required placeholder="Vui lòng nhập họ tên" />
+          </div>
+          <div class="form-group">
+            <label>Số điện thoại *</label>
+            <input type="tel" class="form-control" required placeholder="Vui lòng nhập số điện thoại" />
+          </div>
+          <div class="form-group">
+            <label>Địa chỉ lắp đặt</label>
+            <input type="text" class="form-control" placeholder="Nhập địa chỉ hoặc khu vực cần lắp" />
+          </div>
+          <div class="form-group">
+            <label>Nội dung tư vấn *</label>
+            <textarea id="contact-message" class="form-control" rows="4" required placeholder="Nhập dòng xe, số lượng thiết bị cần tư vấn..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%;">Gửi thông tin liên hệ</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>AUTO TÍN PHÁT</h4>
+          <p>Giải pháp định vị GPS 4G, camera giám sát hợp chuẩn Nghị định 10 và camera hành trình cho cá nhân & doanh nghiệp.</p>
+          <p>📍 Chung cuw Ricca, TP. HCM</p>
+          <p>📞 Hotline / Zalo: <strong>0931000000</strong></p>
+        </div>
+        <div>
+          <h4>Danh Mục</h4>
+          <ul>
+            <li><a href="#trang-chu">Trang chủ</a></li>
+            <li><a href="#gioi-thieu">Giới thiệu</a></li>
+            <li><a href="#san-pham">Sản phẩm</a></li>
+            <li><a href="#dich-vu">Dịch vụ</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Hỗ Trợ</h4>
+          <ul>
+            <li><a href="#tin-tuc">Tin tức</a></li>
+            <li><a href="#ho-tro-247">Hỗ trợ 24/7</a></li>
+            <li><a href="#lien-he">Liên hệ</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Tư Vấn Nhanh</h4>
+          <p>Liên hệ ngay <strong>0931000000</strong> để nhận báo giá thiết bị và lịch lắp đặt nhanh nhất.</p>
+          <a href="https://zalo.me/0931000000" target="_blank" rel="noopener" class="btn btn-primary" style="width: 100%; margin-top: 8px;">Chat Zalo 0931000000</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        © 2026 AUTO TÍN PHÁT – Hotline / Zalo: 0931000000. Bảo lưu mọi quyền.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Contact -->
+  <div class="floating-contact">
+    <a href="tel:0931000000" class="float-btn float-call">📞 0931000000</a>
+    <a href="https://zalo.me/0931000000" target="_blank" rel="noopener" class="float-btn float-zalo">💬 Zalo 0931000000</a>
+  </div>
+
+  <!-- Popup Modal dùng chung cho Sản phẩm & Tin tức -->
+  <div id="detail-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-heading">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <span id="modal-category" class="modal-badge">Chi tiết</span>
+        <button type="button" id="modal-close-btn" class="modal-close" aria-label="Đóng cửa sổ">✕</button>
+      </div>
+      <div id="modal-content" class="modal-body"></div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Dữ liệu chi tiết Sản phẩm cho Popup
+      const productDetails = {
+        'navicom-x5': {
+          category: 'Camera Nghị Định 10',
+          title: 'Camera Hợp chuẩn Nghị định Navicom X5 Kết Nối 4G Giám Sát Xe',
+          price: '4.890.000đ',
+          oldPrice: '',
+          image: 'https://gpsvinhphat.com/uploads/source/san-pham/camera-nghi-dinh-navicom-x5.jpg',
+          specs: [
+            'Đạt chuẩn Nghị định 10/2020/NĐ-CP & QCVN 31:2014/BGTVT.',
+            'Tích hợp đồng thời định vị GPS 4G và ghi hình trong khoang lái + phía trước.',
+            'Truyền dữ liệu hình ảnh liên tục về Tổng cục Đường bộ & xem trực tiếp qua App.',
+            'Hồng ngoại ban đêm rõ nét, chịu nhiệt cao phù hợp xe tải, xe khách, container.',
+            'Bảo hành chính hãng 12 tháng, hỗ trợ lắp đặt tận nơi.'
+          ]
+        },
+        'navicom-gt7': {
+          category: 'Camera Hành Trình Xe Tải',
+          title: 'Camera hành trình xe tải Navicom GT7 2 mắt trước sau kèm camera lùi',
+          price: '2.790.000đ',
+          oldPrice: '2.990.000đ',
+          image: 'https://gpsvinhphat.com/uploads/source/san-pham/camera-hanh-trinh-xe-tai-navicom-gt7.jpg',
+          specs: [
+            'Màn hình cảm ứng lớn 7 inch đặt taplo, quan sát trực quan.',
+            'Ghi hình đồng thời 2 kênh trước và sau xe, tự động chuyển cam lùi có vạch chia.',
+            'Hỗ trợ nguồn điện dải rộng 12V – 36V chuyên dụng cho xe tải, xe đầu kéo.',
+            'Mắt camera sau chống nước chuẩn IP67, đi dây cáp chuyên dụng chống nhiễu.',
+            'Bảo hành chính hãng 12 tháng tại Auto Tín Phát.'
+          ]
+        },
+        'gt-mdvr02': {
+          category: 'Camera Nghị Định 10',
+          title: 'Thiết bị giám sát hành trình và ghi nhận hình ảnh người lái xe GT-MDVR02',
+          price: 'Liên hệ báo giá',
+          oldPrice: '',
+          image: 'https://gpsvinhphat.com/uploads/source/san-pham/thiet-bi-giam-sat-hanh-trinh-gt-mdvr02.jpg',
+          specs: [
+            'Thiết bị hợp chuẩn tích hợp giám sát hành trình GPS 4G và camera Nghị định 10.',
+            'Hỗ trợ kết nối tối đa 2 camera AHD độ phân giải cao, lưu trữ thẻ nhớ & server.',
+            'Tích hợp đầu đọc thẻ RFID nhận diện thông tin tài xế đăng nhập/đăng xuất.',
+            'Phù hợp cho xe kinh doanh vận tải hành khách, xe tải trọng lớn, đầu kéo.',
+            'Tặng kèm sim data 4G và tài khoản phần mềm giám sát năm đầu tiên.'
+          ]
+        },
+        'navicom-htb04': {
+          category: 'Camera Nghị Định 10',
+          title: 'Hệ thống 4 camera giám sát hợp chuẩn Nghị định 10 Navicom HTB04-ND10',
+          price: 'Liên hệ báo giá',
+          oldPrice: '',
+          image: 'https://gpsvinhphat.com/uploads/source/san-pham/navicom-htb04-nd10.jpg',
+          specs: [
+            'Đầu ghi chuyên dụng 4 kênh chuẩn công nghiệp chống rung sốc cho xe khách, container.',
+            'Quan sát toàn cảnh: khoang lái, cửa lên xuống, khoang hành khách và phía trước/sau.',
+            'Kết nối mạng 4G tốc độ cao, xem video trực tuyến và tải video từ xa trên điện thoại.',
+            'Hỗ trợ lưu trữ kép ổ cứng SSD và thẻ nhớ SD dung lượng lớn.',
+            'Đầy đủ giấy chứng nhận hợp chuẩn phục vụ đăng kiểm và xin phù hiệu.'
+          ]
+        },
+        'vietmap-2k': {
+          category: 'Camera Hành Trình Vietmap',
+          title: 'Camera hành trình Vietmap ghi hình sắc nét, cảnh báo biển báo giao thông',
+          price: 'Liên hệ báo giá',
+          oldPrice: '',
+          image: 'https://gpsvinhphat.com/uploads/source/san-pham/camera-hanh-trinh-vietmap.jpg',
+          specs: [
+            'Độ phân giải Ultra HD 2K / Full HD rõ biển số xe kể cả điều kiện thiếu sáng.',
+            'Cảnh báo tốc độ giới hạn, khu dân cư, camera phạt nguội bằng giọng nói tiếng Việt.',
+            'Kết nối Wi-Fi trích xuất video nhanh chóng về điện thoại qua ứng dụng Vietmap.',
+            'Thiết kế nhỏ gọn gắn kính lái thẩm mỹ, không che khuất tầm nhìn tài xế.',
+            'Bảo hành chính hãng toàn quốc, lắp đặt giấu dây gọn gàng.'
+          ]
+        },
+        '70mai-pro': {
+          category: 'Camera Hành Trình 70mai',
+          title: 'Camera hành trình 70mai chính hãng ghi hình rõ nét cả ngày lẫn đêm',
+          price: 'Liên hệ báo giá',
+          oldPrice: '',
+          image: 'https://gpsvinhphat.com/uploads/source/san-pham/camera-hanh-trinh-70mai.jpg',
+          specs: [
+            'Cảm biến hình ảnh Sony cao cấp kết hợp công nghệ HDR chống lóa đèn pha ban đêm.',
+            'Góc quay rộng 140 độ bao quát toàn bộ làn đường phía trước.',
+            'Tích hợp GPS ghi nhận tốc độ, tọa độ và cảm biến va chạm G-Sensor tự khóa video.',
+            'Hỗ trợ giám sát đỗ xe 24h (khi lắp kèm bộ kit nguồn trực tiếp).',
+            'Hàng chính hãng nguyên seal, bảo hành 12 tháng.'
+          ]
+        },
+        'gps-4g-mini': {
+          category: 'Thiết Bị Định Vị GPS 4G',
+          title: 'Thiết bị định vị GPS 4G siêu nhỏ gọn cho xe máy, ô tô cá nhân',
+          price: '1.290.000đ',
+          oldPrice: '',
+          image: 'https://gpsvinhphat.com/uploads/source/san-pham/dinh-vi-gps-4g-xe-may-oto.jpg',
+          specs: [
+            'Sử dụng chip định vị 4G thế hệ mới, bắt sóng nhanh và chính xác từng số nhà.',
+            'Kích thước siêu nhỏ gọn dễ giấu kín, chống nước và tiết kiệm điện ắc quy.',
+            'Xem vị trí trực tiếp, xem lại lịch sử hành trình 90 ngày, cảnh báo mở khóa/rung lắc.',
+            'Hỗ trợ tính năng ngắt nguồn nhiên liệu/điện từ xa qua ứng dụng điện thoại.',
+            'Trọn gói thiết bị + Sim 4G + Phần mềm giám sát năm đầu.'
+          ]
+        },
+        'navicom-j800s': {
+          category: 'Camera Nghị Định 10',
+          title: 'Camera nghị định Navicom J800S cho xe cứu thương, cứu hộ, container',
+          price: 'Liên hệ báo giá',
+          oldPrice: '',
+          image: 'https://gpsvinhphat.com/uploads/source/san-pham/navicom-j800s.jpg',
+          specs: [
+            'Thiết kế nhỏ gọn tích hợp 2 mắt camera trước và trong cabin chuẩn Nghị định 10.',
+            'Đáp ứng quy định bắt buộc đối với xe cứu thương, xe cứu hộ giao thông, xe đầu kéo.',
+            'Đàm thoại 2 chiều từ xa, theo dõi vị trí GPS 4G và hình ảnh thời gian thực.',
+            'Dữ liệu truyền ổn định lên hệ thống quản lý của Cục Đường bộ Việt Nam.',
+            'Hỗ trợ lắp đặt nhanh tận nơi, hướng dẫn sử dụng chi tiết.'
+          ]
+        }
+      };
+
+      // Dữ liệu chi tiết Tin tức cho Popup
+      const newsDetails = {
+        'news-1': {
+          category: 'Giải pháp công nghệ',
+          title: 'Thiết bị định vị GPS – Giải pháp quản lý phương tiện hiện đại',
+          date: 'Cập nhật bởi Auto Tín Phát • Hotline: 0931000000',
+          image: 'https://gpsvinhphat.com/uploads/source/tin-tuc/thiet-bi-dinh-vi-gps.jpg',
+          html: `
+            <p>Trong hoạt động vận tải và quản lý đội xe hiện nay, <strong>thiết bị định vị GPS 4G</strong> đóng vai trò cốt lõi giúp doanh nghiệp và chủ xe kiểm soát toàn diện hành trình phương tiện theo thời gian thực.</p>
+            <p><strong>Những lợi ích thiết thực khi trang bị định vị GPS tại Auto Tín Phát:</strong></p>
+            <ul>
+              <li><strong>Giám sát vị trí 24/7:</strong> Biết chính xác xe đang ở đâu, vận tốc bao nhiêu, đang di chuyển hay dừng đỗ.</li>
+              <li><strong>Minh bạch chi phí vận hành:</strong> Thống kê quãng đường di chuyển hàng ngày, giảm tình trạng chạy sai tuyến hoặc tiêu hao nhiên liệu bất thường.</li>
+              <li><strong>Đáp ứng quy định pháp luật:</strong> Đầy đủ tính năng hợp chuẩn QCVN 31:2014/BGTVT phục vụ đăng kiểm và xin cấp phù hiệu vận tải.</li>
+            </ul>
+            <p>Liên hệ ngay <strong>0931000000</strong> để được Auto Tín Phát tư vấn gói thiết bị phù hợp nhất cho từng dòng xe.</p>
+          `
+        },
+        'news-2': {
+          category: 'Quy định Nghị định 10',
+          title: 'Camera nghị định Navicom J800S cho xe cứu thương, cứu hộ, container',
+          date: 'Cập nhật bởi Auto Tín Phát • Hotline: 0931000000',
+          image: 'https://gpsvinhphat.com/uploads/source/tin-tuc/camera-nghi-dinh-j800s.jpg',
+          html: `
+            <p>Theo lộ trình quy định mới về trật tự an toàn giao thông đường bộ, các dòng xe đặc thù như <strong>xe cứu thương, xe cứu hộ giao thông, xe đầu kéo container và xe kinh doanh vận tải</strong> cần lắp đặt thiết bị giám sát hành trình tích hợp ghi nhận hình ảnh người lái xe.</p>
+            <p><strong>Ưu điểm nổi bật của mẫu Navicom J800S:</strong></p>
+            <ul>
+              <li>Tích hợp 2 trong 1: Vừa là thiết bị định vị GPS 4G hợp chuẩn, vừa là camera giám sát hình ảnh trong khoang lái.</li>
+              <li>Ống kính hồng ngoại ghi hình rõ nét vào ban đêm mà không gây chói mắt tài xế.</li>
+              <li>Kết nối ổn định với máy chủ lưu trữ đám mây và truyền dữ liệu chuẩn xác về cơ quan quản lý.</li>
+            </ul>
+            <p>Auto Tín Phát hỗ trợ lắp đặt tận nơi nhanh gọn, đầy đủ tem nhãn và chứng nhận hợp chuẩn.</p>
+          `
+        },
+        'news-3': {
+          category: 'Cẩm nang sử dụng',
+          title: 'Thiết bị định vị xe máy 4G – Theo dõi vị trí và bảo vệ phương tiện',
+          date: 'Cập nhật bởi Auto Tín Phát • Hotline: 0931000000',
+          image: 'https://gpsvinhphat.com/uploads/source/tin-tuc/dinh-vi-xe-may-4g.jpg',
+          html: `
+            <p>Với tình trạng sóng 2G đã ngừng hoạt động trên toàn quốc, việc lựa chọn <strong>thiết bị định vị xe máy chuẩn 4G</strong> là giải pháp bắt buộc để đảm bảo tín hiệu luôn thông suốt và chính xác.</p>
+            <p><strong>Tính năng nổi bật dành cho chủ xe máy & ô tô cá nhân:</strong></p>
+            <ul>
+              <li>Thiết kế siêu nhỏ gọn, lắp đặt giấu kín bên trong xe, chống nước tốt.</li>
+              <li>Theo dõi vị trí chính xác trên bản đồ Google Maps qua ứng dụng điện thoại tiếng Việt.</li>
+              <li>Cảnh báo tức thì khi xe bị mở khóa trái phép, rung lắc hoặc di chuyển ra khỏi vùng an toàn.</li>
+              <li>Hỗ trợ tắt máy từ xa trên điện thoại trong trường hợp khẩn cấp.</li>
+            </ul>
+            <p>Gọi hoặc nhắn Zalo <strong>0931000000</strong> để đặt lịch lắp đặt tận nơi chỉ trong 20 phút.</p>
+          `
+        }
+      };
+
+      // Mobile Navigation
+      const toggleBtn = document.querySelector('.mobile-toggle');
+      const navMenu = document.querySelector('.nav-menu');
+      const navLinks = document.querySelectorAll('.nav-menu a');
+
+      if (toggleBtn && navMenu) {
+        toggleBtn.addEventListener('click', () => {
+          navMenu.classList.toggle('open');
+        });
+      }
+
+      navLinks.forEach((link) => {
+        link.addEventListener('click', () => {
+          navLinks.forEach((item) => item.classList.remove('active'));
+          if (!link.classList.contains('nav-cta')) {
+            link.classList.add('active');
+          }
+          if (navMenu) navMenu.classList.remove('open');
+        });
+      });
+
+      // Lọc danh mục sản phẩm
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      const productCards = document.querySelectorAll('.product-card[data-category]');
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          filterBtns.forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          const filter = btn.getAttribute('data-filter');
+
+          productCards.forEach((card) => {
+            const cat = card.getAttribute('data-category');
+            card.style.display = filter === 'all' || cat === filter ? 'flex' : 'none';
+          });
+        });
+      });
+
+      // Fallback SVG khi ảnh nguồn chưa tải được
+      const fallbackSvg =
+        "data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='260' viewBox='0 0 400 260'%3E%3Crect fill='%23e2e8f0' width='400' height='260'/%3E%3Ctext fill='%230b4da2' font-family='sans-serif' font-size='16' font-weight='bold' x='50%25' y='48%25' text-anchor='middle'%3EAUTO T%C3%8DN PH%C3%81T%3C/text%3E%3Ctext fill='%2364748b' font-family='sans-serif' font-size='12' x='50%25' y='58%25' text-anchor='middle'%3E%28C%E1%BA%ADp nh%E1%BA%ADt h%C3%ACnh %E1%BA%A3nh sau%29%3C/text%3E%3C/svg%3E";
+
+      function bindImageFallback(root = document) {
+        root.querySelectorAll('img').forEach((img) => {
+          img.addEventListener('error', function () {
+            if (this.src !== fallbackSvg) {
+              this.src = fallbackSvg;
+            }
+          });
+        });
+      }
+      bindImageFallback();
+
+      // Quản lý Popup Modal (Sản phẩm & Tin tức)
+      const modal = document.getElementById('detail-modal');
+      const modalCategory = document.getElementById('modal-category');
+      const modalContent = document.getElementById('modal-content');
+      const modalCloseBtn = document.getElementById('modal-close-btn');
+
+      function openModal(categoryText, innerHtml) {
+        modalCategory.textContent = categoryText;
+        modalContent.innerHTML = innerHtml;
+        bindImageFallback(modalContent);
+        modal.classList.add('open');
+        document.body.classList.add('modal-open');
+      }
+
+      function closeModal() {
+        modal.classList.remove('open');
+        document.body.classList.remove('modal-open');
+      }
+
+      modalCloseBtn.addEventListener('click', closeModal);
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
+      });
+
+      // Click vào Sản phẩm -> Mở Popup chi tiết sản phẩm
+      productCards.forEach((card) => {
+        card.addEventListener('click', () => {
+          const id = card.getAttribute('data-product-id');
+          const item = productDetails[id];
+          if (!item) return;
+
+          const specsHtml = item.specs.map((s) => `<li>✅ ${s}</li>`).join('');
+          const oldPriceHtml = item.oldPrice ? `<span class="price-old">${item.oldPrice}</span>` : '';
+
+          const html = `
+            <div class="modal-product-grid">
+              <div class="modal-product-img">
+                <img src="${item.image}" alt="${item.title}" />
+              </div>
+              <div>
+                <h2 id="modal-heading" class="modal-title">${item.title}</h2>
+                <div class="modal-price-box">
+                  <span class="price-now">${item.price}</span>
+                  ${oldPriceHtml}
+                </div>
+                <ul class="modal-specs">${specsHtml}</ul>
+                <div class="modal-actions">
+                  <a href="tel:0931000000" class="btn btn-primary">📞 Gọi 0931000000</a>
+                  <a href="https://zalo.me/0931000000" target="_blank" rel="noopener" class="btn btn-blue">💬 Chat Zalo</a>
+                  <button type="button" class="btn" style="background:#eff6ff;color:var(--primary);" data-order-product="${item.title}">📝 Đặt lắp đặt</button>
+                </div>
+              </div>
+            </div>
+          `;
+          openModal(item.category, html);
+
+          const orderBtn = modalContent.querySelector('[data-order-product]');
+          if (orderBtn) {
+            orderBtn.addEventListener('click', () => {
+              const productName = orderBtn.getAttribute('data-order-product');
+              closeModal();
+              const contactBox = document.getElementById('contact-message');
+              if (contactBox) {
+                contactBox.value = `Tôi muốn tư vấn & đặt lắp đặt sản phẩm: ${productName}`;
+              }
+              document.getElementById('lien-he').scrollIntoView({ behavior: 'smooth' });
+            });
+          }
+        });
+      });
+
+      // Click vào Tin tức -> Mở Popup bài viết chi tiết
+      document.querySelectorAll('.news-card[data-news-id]').forEach((card) => {
+        card.addEventListener('click', () => {
+          const id = card.getAttribute('data-news-id');
+          const article = newsDetails[id];
+          if (!article) return;
+
+          const html = `
+            <img class="modal-news-cover" src="${article.image}" alt="${article.title}" />
+            <h2 id="modal-heading" class="modal-title">${article.title}</h2>
+            <div class="modal-news-meta">${article.date}</div>
+            <div class="modal-news-content">${article.html}</div>
+            <div class="modal-actions" style="margin-top:18px;padding-top:14px;border-top:1px solid var(--border);">
+              <a href="tel:0931000000" class="btn btn-primary">📞 Tư vấn ngay: 0931000000</a>
+              <a href="https://zalo.me/0931000000" target="_blank" rel="noopener" class="btn btn-blue">💬 Nhắn Zalo</a>
+            </div>
+          `;
+          openModal(article.category, html);
+        });
+      });
+
+      // Xử lý Form liên hệ
+      document.querySelectorAll('form[data-demo-form]').forEach((form) => {
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          alert('Cảm ơn Quý khách! Auto Tín Phát đã nhận thông tin và sẽ liên hệ qua 0931000000 trong ít phút.');
+          form.reset();
+        });
+      });
+    });
+  </script>
+</body>
+</html>
