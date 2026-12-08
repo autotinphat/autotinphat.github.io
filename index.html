@@ -648,27 +648,38 @@
       color: #94a3b8;
     }
 
-    /* Floating Quick Contact */
+    /* Floating Quick Contact (Circle Logo Only) */
     .floating-contact {
       position: fixed;
       right: 18px;
       bottom: 22px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
       z-index: 999;
     }
 
     .float-btn {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
       display: flex;
       align-items: center;
-      gap: 8px;
-      padding: 11px 16px;
-      border-radius: 999px;
+      justify-content: center;
       color: #fff;
-      font-weight: 700;
-      font-size: 0.88rem;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.24);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .float-btn:hover {
+      transform: scale(1.08);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.3);
+    }
+
+    .float-btn svg {
+      width: 24px;
+      height: 24px;
+      fill: currentColor;
     }
 
     .float-call {
@@ -920,7 +931,7 @@
   <div class="topbar">
     <div class="container topbar-inner">
       <div class="topbar-info">
-        <span>📍 Chung cuw Ricca, TP. HCM</span>
+        <span>📍 Chung cư Ricca, Phường Long Trường, TP. HCM</span>
         <span>✉️ www.tinphat@gmail.com</span>
       </div>
       <div class="topbar-hotline">
@@ -1030,7 +1041,7 @@
     </div>
   </section>
 
-  <!-- 3. Sản phẩm (Click mở Popup chi tiết) -->
+  <!-- 3. Sản phẩm -->
   <section id="san-pham" class="section">
     <div class="container">
       <div class="section-header">
@@ -1200,7 +1211,7 @@
     </div>
   </section>
 
-  <!-- 5. Tin tức (Click mở Popup bài viết) -->
+  <!-- 5. Tin tức -->
   <section id="tin-tuc" class="section">
     <div class="container">
       <div class="section-header">
@@ -1290,7 +1301,7 @@
       <div class="box-panel">
         <h2 class="section-title" style="margin-bottom: 16px;">Liên Hệ Auto Tín Phát</h2>
         <p style="margin-bottom: 10px;"><strong>AUTO TÍN PHÁT – ĐỊNH VỊ GPS & CAMERA HÀNH TRÌNH</strong></p>
-        <p style="margin-bottom: 10px;">📍 <strong>Địa chỉ:</strong> Chung cư Ricca, Phương Long Trường, TP. HCM</p>
+        <p style="margin-bottom: 10px;">📍 <strong>Địa chỉ:</strong> Chung cư Ricca, Phường Long Trường, TP. HCM</p>
         <p style="margin-bottom: 10px;">📞 <strong>Hotline / Zalo:</strong> <a href="tel:0931000000" style="color: var(--accent); font-weight: 700;">0931000000</a></p>
         <p style="margin-bottom: 18px;">⏰ <strong>Làm việc:</strong> Thứ 2 – Chủ Nhật (Hỗ trợ kỹ thuật 24/7)</p>
 
@@ -1338,7 +1349,7 @@
         <div>
           <h4>AUTO TÍN PHÁT</h4>
           <p>Giải pháp định vị GPS 4G, camera giám sát hợp chuẩn Nghị định 10 và camera hành trình cho cá nhân & doanh nghiệp.</p>
-          <p>📍 Chung cuw Ricca, TP. HCM</p>
+          <p>📍 Chung cư Ricca, Phường Long Trường, TP. HCM</p>
           <p>📞 Hotline / Zalo: <strong>0931000000</strong></p>
         </div>
         <div>
@@ -1370,10 +1381,18 @@
     </div>
   </footer>
 
-  <!-- Floating Contact -->
+  <!-- Floating Contact (Circle Logo Only) -->
   <div class="floating-contact">
-    <a href="tel:0931000000" class="float-btn float-call">📞 0931000000</a>
-    <a href="https://zalo.me/0931000000" target="_blank" rel="noopener" class="float-btn float-zalo">💬 Zalo 0931000000</a>
+    <a href="tel:0931000000" class="float-btn float-call" aria-label="Gọi 0931000000" title="Gọi 0931000000">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.61 21 3 13.39 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.24 1.01l-2.2 2.2z" />
+      </svg>
+    </a>
+    <a href="https://zalo.me/0931000000" target="_blank" rel="noopener" class="float-btn float-zalo" aria-label="Chat Zalo 0931000000" title="Chat Zalo 0931000000">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 2C6.2 2 2 5.7 2 10.6c0 2.7 1.3 5.1 3.5 6.8-.1 1.6-.7 3.2-1.9 4.5-.2.2-.1.6.2.6 2.1.1 4.1-.6 5.6-1.8.8.2 1.7.3 2.6.3 5.8 0 10-3.7 10-8.6S17.8 2 12 2zm-1.4 11.2H7.4c-.4 0-.6-.4-.4-.7l2.2-3.1H7.7c-.3 0-.5-.2-.5-.5s.2-.5.5-.5h3c.4 0 .6.4.4.7l-2.2 3.1h1.7c.3 0 .5.2.5.5s-.2.5-.5.5zm2.9 0c-.3 0-.5-.2-.5-.5V8.9c0-.3.2-.5.5-.5s.5.2.5.5v3.8c0 .3-.2.5-.5.5zm3.3.1c-1.2 0-2.1-.9-2.1-2.1s.9-2.1 2.1-2.1 2.1.9 2.1 2.1-.9 2.1-2.1 2.1zm0-3.2c-.6 0-1.1.5-1.1 1.1s.5 1.1 1.1 1.1 1.1-.5 1.1-1.1-.5-1.1-1.1-1.1z" />
+      </svg>
+    </a>
   </div>
 
   <!-- Popup Modal dùng chung cho Sản phẩm & Tin tức -->
@@ -1389,7 +1408,6 @@
 
   <script>
     document.addEventListener('DOMContentLoaded', () => {
-      // Dữ liệu chi tiết Sản phẩm cho Popup
       const productDetails = {
         'navicom-x5': {
           category: 'Camera Nghị Định 10',
@@ -1505,7 +1523,6 @@
         }
       };
 
-      // Dữ liệu chi tiết Tin tức cho Popup
       const newsDetails = {
         'news-1': {
           category: 'Giải pháp công nghệ',
@@ -1558,7 +1575,6 @@
         }
       };
 
-      // Mobile Navigation
       const toggleBtn = document.querySelector('.mobile-toggle');
       const navMenu = document.querySelector('.nav-menu');
       const navLinks = document.querySelectorAll('.nav-menu a');
@@ -1579,7 +1595,6 @@
         });
       });
 
-      // Lọc danh mục sản phẩm
       const filterBtns = document.querySelectorAll('.filter-btn');
       const productCards = document.querySelectorAll('.product-card[data-category]');
       filterBtns.forEach((btn) => {
@@ -1595,7 +1610,6 @@
         });
       });
 
-      // Fallback SVG khi ảnh nguồn chưa tải được
       const fallbackSvg =
         "data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='260' viewBox='0 0 400 260'%3E%3Crect fill='%23e2e8f0' width='400' height='260'/%3E%3Ctext fill='%230b4da2' font-family='sans-serif' font-size='16' font-weight='bold' x='50%25' y='48%25' text-anchor='middle'%3EAUTO T%C3%8DN PH%C3%81T%3C/text%3E%3Ctext fill='%2364748b' font-family='sans-serif' font-size='12' x='50%25' y='58%25' text-anchor='middle'%3E%28C%E1%BA%ADp nh%E1%BA%ADt h%C3%ACnh %E1%BA%A3nh sau%29%3C/text%3E%3C/svg%3E";
 
@@ -1610,7 +1624,6 @@
       }
       bindImageFallback();
 
-      // Quản lý Popup Modal (Sản phẩm & Tin tức)
       const modal = document.getElementById('detail-modal');
       const modalCategory = document.getElementById('modal-category');
       const modalContent = document.getElementById('modal-content');
@@ -1637,7 +1650,6 @@
         if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
       });
 
-      // Click vào Sản phẩm -> Mở Popup chi tiết sản phẩm
       productCards.forEach((card) => {
         card.addEventListener('click', () => {
           const id = card.getAttribute('data-product-id');
@@ -1684,7 +1696,6 @@
         });
       });
 
-      // Click vào Tin tức -> Mở Popup bài viết chi tiết
       document.querySelectorAll('.news-card[data-news-id]').forEach((card) => {
         card.addEventListener('click', () => {
           const id = card.getAttribute('data-news-id');
@@ -1705,7 +1716,6 @@
         });
       });
 
-      // Xử lý Form liên hệ
       document.querySelectorAll('form[data-demo-form]').forEach((form) => {
         form.addEventListener('submit', (e) => {
           e.preventDefault();
